@@ -238,9 +238,11 @@ CREATE TABLE t1 (
 ### X-Engine 性能水准
 RDS X-Engine在保证3~5倍的空间压缩的前提下，保证了与InnoDB相近的性能水准。测试报告详见RDS MySQL 文档官网([X-Engine性能测试](https://help.aliyun.com/document_detail/163250.html)）
 ![image.png](https://intranetproxy.alipay.com/skylark/lark/0/2021/png/17360/1632400324582-af598502-edfe-4642-bb4d-003668ab955b.png#clientId=ub3c74236-3388-4&from=paste&height=490&id=udbd6a348&margin=%5Bobject%20Object%5D&name=image.png&originHeight=490&originWidth=793&originalType=binary&ratio=1&size=41663&status=done&style=none&taskId=u71330c06-4220-42ec-bca4-abf0776e2cd&width=793)
+
 ## 4. RDS MySQL 企业级功能
 RDS MySQL 是阿里云在云上提供的 MySQL 云数据库产品，并在内核上定制了企业级功能，同时也作为GalaxyEngine 的基础功能，并进行开源。
-### 
+ 
+
 ### 4.1 Purge Large Table Asynchronously
 使用 InnoDB 存储引擎时，直接删除大表或者大文件会导致文件系统层面出现严重的稳定性问题，为了避免这个问题，GalaxyEngine 会启动一个后台线程来异步清理数据文件。当删除单个表空间时，会将对应的数据文件先重命名为临时文件，并使用 DDL LOG 保证 crash safe，然后清除线程将异步、缓慢地清理文件。
 ​
@@ -279,24 +281,21 @@ mysql> select * from information_schema.innodb_purge_files;
 
 1. 回收机制：
 
-​
 
-执行 **DROP TABLE/DATABASE **语句时，只保留相关的表对象，并移动到专门的 recycle bin 目录中。其它对象的删除策略如下：
+执行 **DROP TABLE/DATABASE** 语句时，只保留相关的表对象，并移动到专门的 recycle bin 目录中。其它对象的删除策略如下：
 
 - 如果是与表无关的对象，根据操作语句决定是否保留，不做回收。
 - 如果是表的附属对象，可能会修改表数据的，做删除处理，例如 Trigger 和 Foreign key。 但 Column statistics 不做清理，随表进入回收站。
 
 ​
 
-执行**TRUNCATE TABLE**语句时，将原始表移动到专门的recycle bin目录中，并在原位置使用相同的结构创建新表。
+执行 **TRUNCATE TABLE** 语句时，将原始表移动到专门的recycle bin目录中，并在原位置使用相同的结构创建新表。
 ​
-
 
 2. 清理机制：
 
 回收站会启动一个后台线程，来异步清理超过 **recycle_bin_retention **时间的表对象。在清理回收站表的时候，如果遇到大表，会再启动一个后台线程异步删除大表。
 ​
-
 
 3. 权限机制：
 
