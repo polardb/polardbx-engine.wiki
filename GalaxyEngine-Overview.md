@@ -188,7 +188,7 @@ MySQL 原生 Client/Server Protocol 使用停等的方式进行交互，以及 o
 
 ### 消息格式
 ​
-
+```
 Galaxy X-protocol 消息格式：
 ===========================
  4 bytes		Session ID
@@ -197,7 +197,7 @@ Galaxy X-protocol 消息格式：
  1 bytes		Message Type
  x bytes		Payload
 ===========================
-​
+​```
 
 ### 消息处理模型
 ​
