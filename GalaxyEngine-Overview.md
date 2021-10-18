@@ -62,7 +62,7 @@ SELECT ... FROM tablename
 ```
 ​
 
-Lizard SCN 事务系统支持使用参数 **INNODB_UNDO_RETENTION = number [seconds] **来定义支持多久的历史查询，时间越长，其占用的 UNDO 表空间也会相应的增加，例如：
+Lizard SCN 事务系统支持使用参数 **INNODB_UNDO_RETENTION = number [seconds]** 来定义支持多久的历史查询，时间越长，其占用的 UNDO 表空间也会相应的增加，例如：
 ```sql
 mysql> SELECT * FROM tab AS OF TIMESTAMP '2020-12-17 16:40:40';
 +----+---------+---------------------+
