@@ -48,7 +48,8 @@ Lizard SCN 事务系统，使用 System Commit Number 来代替 Trx ID 进行多
 1. Query 申请一个当前 SCN 作为 Read View
 1. 检索行记录的时候，根据行记录 SCN 和 Read View 比较数字大小，判断可见性。
 
-![image.png](https://intranetproxy.alipay.com/skylark/lark/0/2021/png/11004/1630999315442-574e93a1-a06c-4168-8f7a-010cf1de48c5.png#clientId=u10d3f023-e861-4&from=paste&height=303&id=u38d7d34e&margin=%5Bobject%20Object%5D&name=image.png&originHeight=763&originWidth=768&originalType=binary&ratio=1&size=92076&status=done&style=none&taskId=u70e43b25-7917-4bfc-bd3b-0294e1894fe&width=305)
+![image.png](images/2.jpg)
+
 #### Delayed Record Cleanout
 Lizard SCN 事务系统，除了在 Commit 的时候，做少量的 Commit Cleanout，即行记录上回填 SCN，大部分的行记录 SCN 回填，都是 Delayed Record Cleanout，即在读取行记录上 SCN 时，发现是 NULL 值，就根据 UBA 地址查询 transaction slot 找到需要回填的 SCN，并做压力和负载的自动化优化。
 ​
