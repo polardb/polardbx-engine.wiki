@@ -197,7 +197,8 @@ Galaxy X-protocol 消息格式：
  1 bytes		Message Type
  x bytes		Payload
 ===========================
-​```
+```
+
 
 ### 消息处理模型
 ​
