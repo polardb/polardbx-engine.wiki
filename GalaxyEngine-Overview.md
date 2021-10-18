@@ -289,7 +289,7 @@ mysql> select * from information_schema.innodb_purge_files;
 
 ​
 
-执行 **TRUNCATE TABLE** 语句时，将原始表移动到专门的recycle bin目录中，并在原位置使用相同的结构创建新表。
+执行 TRUNCATE TABLE 语句时，将原始表移动到专门的recycle bin目录中，并在原位置使用相同的结构创建新表。
 ​
 
 **2. 清理机制：**  
@@ -397,7 +397,7 @@ CCL规则定义了如下三个维度的特征：
 
 ​
 
-规则持久化存储在系统表 mysql.**concurrency_control.**
+规则持久化存储在系统表 mysql.concurrency_control.
 
 
 #### 接口设计
@@ -429,7 +429,7 @@ Statement Outline支持官方MySQL 8.0 的所有 hint 类型，分为如下两�
 
 
 
-增加的 outline 持久化存储在 **mysql.**`**outline**` 表中。
+增加的 outline 持久化存储在 mysql.outline 表中。
 ​
 
 #### 接口设计
@@ -486,7 +486,7 @@ Performance Insight由如下两部分组成：
 ## 
 #### Object statistics 使用方法
 
-1. 确认参数 **OPT_TABLESTAT **和 **OPT_INDEXSTAT **的值为 **ON**。示例如下：
+1. 确认参数 **OPT_TABLESTAT** 和 **OPT_INDEXSTAT** 的值为 **ON** 。示例如下：
 ```sql
 mysql> show variables like "opt_%_stat";
   +---------------+-------+
