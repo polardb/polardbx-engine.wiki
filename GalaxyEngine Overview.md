@@ -31,7 +31,7 @@ MySQL InnoDB 事务系统和 MVCC 主要包括三个主要结构: 活跃事务�
 
 
 
-![image.png](images/1.png)
+![image.png](images/1.jpg)
 
 #### Lizard SCN 事务系统
 Lizard SCN 事务系统，使用 System Commit Number 来代替 Trx ID 进行多版本可见性判断，并使用 Transaction Slot 来保存事务的相关信息，
