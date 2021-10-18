@@ -315,11 +315,11 @@ Recycle Bin会从不同的数据库回收到统一的 __recycle_bin__ 数据库�
 #### Recycle Bin 相关参数
 | **参数** | **说明** |
 | --- | --- |
-| **recycle_bin** | 是否打开回收站功能，包括session级别和global级别。您可以在控制台修改参数。默认值：OFF。 |
-| **recycle_bin_retention** | 回收站保留时间，单位：秒。默认为604800，即一周。您可以在控制台修改参数。 |
-| **recycle_scheduler** | 是否打开回收站的异步清理任务线程。您可以在控制台修改参数。默认值：OFF。 |
-| **recycle_scheduler_interval** | 回收站异步清理任务线程的轮询间隔，单位：秒。默认为30。暂不开放。 |
-| **recycle_scheduler_purge_table_print** | 是否打印异步清理现场工作的详细日志。暂不开放。 |
+| **recycle_bin** | 是否打开回收站功能，包括session级别和global级别。默认值：OFF。 |
+| **recycle_bin_retention** | 回收站保留时间，单位：秒。默认为604800，即一周。|
+| **recycle_scheduler** | 是否打开回收站的异步清理任务线程。默认值：OFF。 |
+| **recycle_scheduler_interval** | 回收站异步清理任务线程的轮询间隔，单位：秒。默认为30。 |
+| **recycle_scheduler_purge_table_print** | 是否打印异步清理现场工作的详细日志。 |
 
 
 
