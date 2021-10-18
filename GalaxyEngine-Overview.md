@@ -161,8 +161,8 @@ CREATE SEQUENCE [IF NOT EXISTS] schema.sequence_name
    [CACHE <constant> | NOCACHE]
    TIMESTEAMP;
 ```
-其生成的格式如下：
-**[TIMESTAMP 42 bits + SEQUENCE 16 bits + UNUSED 6 bits]**
+其生成的格式如下：  
+**[TIMESTAMP 42 bits + SEQUENCE 16 bits + UNUSED 6 bits]**  
 分别是：42个 bit 的时间戳，16个 bit 的数字，另外还有预留的6个 bit。
 ​
 
