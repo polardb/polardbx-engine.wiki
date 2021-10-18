@@ -222,7 +222,8 @@ X-Engine使用了LSM作为基础架构，目标是作为一个通用的高性能
 - 4. 利用天然分层结构，结合硬件能力使用冷热分层结构，降低综合成本。
 - 5. 利用精细化访问机制和缓存技术，弥补LSM-tree读性能短板。
 
-       ![image.png](https://intranetproxy.alipay.com/skylark/lark/0/2021/png/17360/1631268109147-d4fa263b-5c9a-4e94-9c01-d89fc10a6cfc.png#clientId=ucdcd5300-975b-4&from=paste&height=448&id=u51f841d6&margin=%5Bobject%20Object%5D&name=image.png&originHeight=448&originWidth=553&originalType=binary&ratio=1&size=43540&status=done&style=none&taskId=u4e89ffe3-7196-4ded-bdbd-23d9d1c117c&width=553)
+![image.png](images/11.png)
+
 ### X-Engine 使用方法
 X-Engine 是 MySQL 的一个存储引擎，在 MySQL 体系中的位置与 InnoDB 类似，因此使用 X-Engine 只需要在引擎初始化及启动开启 X-Engine 参数，同时在建表时指定 engine 类型为 xengine 即可。
 #### 启动参数配置
@@ -237,7 +238,9 @@ CREATE TABLE t1 (
 ```
 ### X-Engine 性能水准
 RDS X-Engine在保证3~5倍的空间压缩的前提下，保证了与InnoDB相近的性能水准。测试报告详见RDS MySQL 文档官网([X-Engine性能测试](https://help.aliyun.com/document_detail/163250.html)）
-![image.png](https://intranetproxy.alipay.com/skylark/lark/0/2021/png/17360/1632400324582-af598502-edfe-4642-bb4d-003668ab955b.png#clientId=ub3c74236-3388-4&from=paste&height=490&id=udbd6a348&margin=%5Bobject%20Object%5D&name=image.png&originHeight=490&originWidth=793&originalType=binary&ratio=1&size=41663&status=done&style=none&taskId=u71330c06-4220-42ec-bca4-abf0776e2cd&width=793)
+
+![image.png](images/10.png)
+
 
 ## 4. RDS MySQL 企业级功能
 RDS MySQL 是阿里云在云上提供的 MySQL 云数据库产品，并在内核上定制了企业级功能，同时也作为GalaxyEngine 的基础功能，并进行开源。
