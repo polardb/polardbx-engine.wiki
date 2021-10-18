@@ -168,7 +168,9 @@ CREATE SEQUENCE [IF NOT EXISTS] schema.sequence_name
 
 #### XA 事务完整性
 MySQL XA 实现了一套两阶段提交协议，以便在分布式事务系统中使用，但原生的 MySQL XA 存在完整性问题，假如在分布式场景中，Node1, Node2 ... NodeN 作为节点参与方，XA 使用 Two-Phase Commit Protocol  (2PC) 保证分布式事务的原子性，但对于每个节点中的 Binlog Storage 和 InnoDB Storage 两个参与方，MySQL 目前没有机制保证在每个阶段(Prepare 或者 Commit) 不同 Storage 参与方之间的一致性，这也源于Binlog Storage 本身没有 UNDO 的机制保证有关，这样 2PC 的崩溃恢复协议也就无法获得有效的节点事务状态，GalaxyEngine 除了使用两阶段提交协议的 External Coordinator 以外，引入了使用 GTID 补偿协议的 Internal Coordinator 来保证 Storage 之间的一致性。
-![image.png](images/5.jpg)
+
+![image.png](images/5.jpg)  
+
 GTID 补偿协议的主要工作原理：
 
 1. 在单个节点崩溃恢复阶段，根据 Binlog File 构建 Binlog GTID 集合
