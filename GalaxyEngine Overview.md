@@ -82,7 +82,7 @@ mysql> SELECT * FROM tab AS OF TIMESTAMP '2020-12-17 16:40:55';
 ```
 #### Lizard SCN 性能表现
 在高并发和多核的真实 OLTP Read-Write 场景下，Lizard SCN 能很好的满载多核的能力，突破事务系统的瓶颈。
-![image.png](https://intranetproxy.alipay.com/skylark/lark/0/2021/png/11004/1631000634840-27b03a54-acc4-49f0-824f-0664e83ae8c8.png#clientId=u10d3f023-e861-4&from=paste&height=306&id=ub51a2d8b&margin=%5Bobject%20Object%5D&name=image.png&originHeight=306&originWidth=947&originalType=binary&ratio=1&size=26380&status=done&style=none&taskId=u595f741c-f2cc-471e-9ec2-c114df27504&width=947)
+![image.png](images/3.png)
 
 
 ### 1.3 Lizard GCN 分布式事务系统
@@ -106,7 +106,7 @@ XA START xid;
 
 XA COMMIT xid $GCN;
 ```
-![image.png](images/3.png)
+![image.png](images/4.jpg)
 
 #### 全局一致性
 Lizard GCN 使用 GCN 作为 Read View 进行全局一致性的判断：
@@ -168,7 +168,7 @@ CREATE SEQUENCE [IF NOT EXISTS] schema.sequence_name
 
 #### XA 事务完整性
 MySQL XA 实现了一套两阶段提交协议，以便在分布式事务系统中使用，但原生的 MySQL XA 存在完整性问题，假如在分布式场景中，Node1, Node2 ... NodeN 作为节点参与方，XA 使用 Two-Phase Commit Protocol  (2PC) 保证分布式事务的原子性，但对于每个节点中的 Binlog Storage 和 InnoDB Storage 两个参与方，MySQL 目前没有机制保证在每个阶段(Prepare 或者 Commit) 不同 Storage 参与方之间的一致性，这也源于Binlog Storage 本身没有 UNDO 的机制保证有关，这样 2PC 的崩溃恢复协议也就无法获得有效的节点事务状态，GalaxyEngine 除了使用两阶段提交协议的 External Coordinator 以外，引入了使用 GTID 补偿协议的 Internal Coordinator 来保证 Storage 之间的一致性。
-![image.png](https://intranetproxy.alipay.com/skylark/lark/0/2021/png/11004/1633658804640-06f955ac-f8b5-46bd-a4dc-700fd1ab3c87.png#clientId=u17731d8f-6ee7-4&from=paste&height=269&id=u76dc13d3&margin=%5Bobject%20Object%5D&name=image.png&originHeight=701&originWidth=1211&originalType=binary&ratio=1&size=67025&status=done&style=none&taskId=u976bae8f-8334-468a-9240-06878d727a7&width=464)
+![image.png](images/5.jpg)
 GTID 补偿协议的主要工作原理：
 
 1. 在单个节点崩溃恢复阶段，根据 Binlog File 构建 Binlog GTID 集合
@@ -201,7 +201,7 @@ Galaxy X-protocol 消息格式：
 ​
 
 消息通过使用 google protobuf 进行传递，消息处理模型如下：
-![image.png](https://intranetproxy.alipay.com/skylark/lark/0/2021/png/11004/1631008486047-df7cba48-001c-4b06-9059-703b0e55d63a.png#clientId=ucf00af26-7cd4-4&from=paste&height=260&id=u85f42151&margin=%5Bobject%20Object%5D&name=image.png&originHeight=505&originWidth=1046&originalType=binary&ratio=1&size=59856&status=done&style=none&taskId=u23d66104-e1f2-4664-bcd2-0bb8fcc4c04&width=538)
+![image.png](images/6.jpg)
 多个 Client 可以共用 connection 的 TCP 网络通道，提高网络通道的利用率， 根据请求的 message 的 session id 进行消息分发，然后放置到任务队列中，由后台线程池模块进行处理，这样就形成了高效的处理方式。
 ​
 
