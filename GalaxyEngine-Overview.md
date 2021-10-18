@@ -306,9 +306,9 @@ RDS MySQL实例启动时，会初始化一个名为 __recycle_bin__ 的数据库
 
 Recycle Bin会从不同的数据库回收到统一的 __recycle_bin__ 数据库中，所以需要保证目标表表名唯一，所以定义了如下命名格式：
 
-
+```sql  
 "__" + <Storage Engine> + <SE private id>
-​
+​```
 
 #### Recycle Bin 相关参数
 | **参数** | **说明** |
