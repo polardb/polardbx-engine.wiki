@@ -190,13 +190,13 @@ MySQL 原生 Client/Server Protocol 使用停等的方式进行交互，以及 o
 ​
 ```sql
 Galaxy X-protocol 消息格式：
-===========================
+=========================================
  4 bytes		Session ID
  1 bytes		Protocol Version
  4 bytes		Message Length
  1 bytes		Message Type
  x bytes		Payload
-===========================
+=========================================
 ```
 
 
