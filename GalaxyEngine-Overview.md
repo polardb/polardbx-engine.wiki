@@ -283,17 +283,18 @@ mysql> select * from information_schema.innodb_purge_files;
 - 如果是与表无关的对象，根据操作语句决定是否保留，不做回收。
 - 如果是表的附属对象，可能会修改表数据的，做删除处理，例如 Trigger 和 Foreign key。 但 Column statistics 不做清理，随表进入回收站。
 
-执行 TRUNCATE TABLE 语句时，将原始表移动到专门的recycle bin目录中，并在原位置使用相同的结构创建新表。
-​
-**2. 清理机制：**  
+执行 TRUNCATE TABLE 语句时，将原始表移动到专门的recycle bin目录中，并在原位置使用相同的结构创建新表。  
 
-回收站会启动一个后台线程，来异步清理超过 recycle_bin_retention 时间的表对象。在清理回收站表的时候，如果遇到大表，会再启动一个后台线程异步删除大表。
+**2. 清理机制：**   
+
+回收站会启动一个后台线程，来异步清理超过 recycle_bin_retention 时间的表对象。在清理回收站表的时候，如果遇到大表，会再启动一个后台线程异步删除大表。   
+
 ​
 **3. 权限机制：**  
 
-RDS MySQL实例启动时，会初始化一个名为 __recycle_bin__ 的数据库，作为回收站使用的专有数据库。__recycle_bin__  是系统级数据库，您无法直接进行修改和删除。对于回收站内的表，虽然您无法直接执行 drop table 语句，但是可以使用 call dbms_recycle.purge_table(); 进行清理。
+RDS MySQL实例启动时，会初始化一个名为 __recycle_bin__ 的数据库，作为回收站使用的专有数据库。__recycle_bin__  是系统级数据库，您无法直接进行修改和删除。对于回收站内的表，虽然您无法直接执行 drop table 语句，但是可以使用 call dbms_recycle.purge_table(); 进行清理。  
 ​
-另外账号需要在原表和回收站表都需要具有 DROP 权限。
+另外账号需要在原表和回收站表都需要具有 DROP 权限。  
 
 **4. 命名机制：**  
 
@@ -302,7 +303,7 @@ Recycle Bin会从不同的数据库回收到统一的 __recycle_bin__ 数据库�
 "__" + <Storage Engine> + <SE private id>
 ```
 
-#### Recycle Bin 相关参数
+#### Recycle Bin 相关参数  
 | **参数** | **说明** |
 | --- | --- |
 | **recycle_bin** | 是否打开回收站功能，包括session级别和global级别。默认值：OFF。 |
