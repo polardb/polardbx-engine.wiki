@@ -296,10 +296,10 @@ mysql> select * from information_schema.innodb_purge_files;
 
 **3. 权限机制：**  
 
-RDS MySQL实例启动时，会初始化一个名为 __recycle_bin__ 的数据库，作为回收站使用的专有数据库。__recycle_bin__  是系统级数据库，您无法直接进行修改和删除。对于回收站内的表，虽然您无法直接执行 drop table 语句，但是可以使用 call dbms_recycle.purge_table('<TABLE>'); 进行清理。
+RDS MySQL实例启动时，会初始化一个名为 __recycle_bin__ 的数据库，作为回收站使用的专有数据库。__recycle_bin__  是系统级数据库，您无法直接进行修改和删除。对于回收站内的表，虽然您无法直接执行 drop table 语句，但是可以使用 call dbms_recycle.purge_table(); 进行清理。
 ​
 
-另外账号需要在原表和回收站表都需要具有DROP权限。
+另外账号需要在原表和回收站表都需要具有 DROP 权限。
 
 
 **4. 命名机制：**  
