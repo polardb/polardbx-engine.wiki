@@ -278,8 +278,7 @@ mysql> select * from information_schema.innodb_purge_files;
 #### Recycle Bin 机制介绍
 ​
 
-
-1. 回收机制：
+**1. 回收机制：**  
 
 
 执行 **DROP TABLE/DATABASE** 语句时，只保留相关的表对象，并移动到专门的 recycle bin 目录中。其它对象的删除策略如下：
@@ -292,12 +291,12 @@ mysql> select * from information_schema.innodb_purge_files;
 执行 **TRUNCATE TABLE** 语句时，将原始表移动到专门的recycle bin目录中，并在原位置使用相同的结构创建新表。
 ​
 
-2. 清理机制：
+**2. 清理机制：**  
 
 回收站会启动一个后台线程，来异步清理超过 **recycle_bin_retention **时间的表对象。在清理回收站表的时候，如果遇到大表，会再启动一个后台线程异步删除大表。
 ​
 
-3. 权限机制：
+**3. 权限机制：**  
 
 RDS MySQL实例启动时，会初始化一个名为**__recycle_bin__**的数据库，作为回收站使用的专有数据库。**__recycle_bin__ **是系统级数据库，您无法直接进行修改和删除。对于回收站内的表，虽然您无法直接执行**drop table**语句，但是可以使用**call dbms_recycle.purge_table('<TABLE>');**进行清理。
 ​
@@ -305,12 +304,12 @@ RDS MySQL实例启动时，会初始化一个名为**__recycle_bin__**的数据�
 另外账号需要在原表和回收站表都需要具有DROP权限。
 
 
-4. 命名机制：
+**4. 命名机制：**  
 
 Recycle Bin会从不同的数据库回收到统一的**__recycle_bin__**数据库中，所以需要保证目标表表名唯一，所以定义了如下命名格式：
 
 
-"__" + <Storage Engine> + <SE **private** id>
+"__" + <Storage Engine> + <SE private id>
 ​
 
 #### Recycle Bin 相关参数
