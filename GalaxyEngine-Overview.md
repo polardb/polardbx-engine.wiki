@@ -202,9 +202,10 @@ Galaxy X-protocol 消息格式：
 
 ### 消息处理模型
 ​
+消息通过使用 google protobuf 进行传递，消息处理模型如下：  
 
-消息通过使用 google protobuf 进行传递，消息处理模型如下：
-![image.png](images/6.jpg)
+![image.png](images/6.jpg)  
+
 多个 Client 可以共用 connection 的 TCP 网络通道，提高网络通道的利用率， 根据请求的 message 的 session id 进行消息分发，然后放置到任务队列中，由后台线程池模块进行处理，这样就形成了高效的处理方式。
 ​
 
