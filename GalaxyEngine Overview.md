@@ -106,7 +106,8 @@ XA START xid;
 
 XA COMMIT xid $GCN;
 ```
-![image.png](https://intranetproxy.alipay.com/skylark/lark/0/2021/png/11004/1631002370855-0f6ff4c7-4116-4ea6-98a8-4e0396788bb6.png#clientId=u10d3f023-e861-4&from=paste&height=390&id=u227e702d&margin=%5Bobject%20Object%5D&name=image.png&originHeight=892&originWidth=916&originalType=binary&ratio=1&size=101926&status=done&style=none&taskId=u0c910143-7de2-45fe-9918-bb50acdb91d&width=400)
+![image.png](images/3.png)
+
 #### 全局一致性
 Lizard GCN 使用 GCN 作为 Read View 进行全局一致性的判断：
 
