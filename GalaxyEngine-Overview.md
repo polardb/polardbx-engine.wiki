@@ -180,8 +180,6 @@ GTID 补偿协议的主要工作原理：
 
 ​
 
-​
-
 ## 2. Galaxy X-protocol 交互协议
 MySQL 原生 Client/Server Protocol 使用停等的方式进行交互，以及 one-thread-per-connection 的线程处理模型，极大的影响了资源利用率，Galaxy X-protocol 在 MySQL X Protocol 的基础上，重新定义了消息格式，并分离了 CONNECTION<->SESSION<->THREAD  三者，实现请求的 Pipeline，最大化提升吞吐能力。
 ​
@@ -262,7 +260,6 @@ RDS MySQL 是阿里云在云上提供的 MySQL 云数据库产品，并在内核
 | **innodb_data_file_purge_max_size** | 每次清理单个文件大小的最大值。单位：MB。 |
 | **innodb_print_data_file_purge_process** | 是否打印文件清理工作进程。 |
 
-​
 
 使用如下查询查看 Purge 进度：
 ```sql
@@ -281,29 +278,22 @@ mysql> select * from information_schema.innodb_purge_files;
 
 **1. 回收机制：**  
 
-
 执行 DROP TABLE/DATABASE 语句时，只保留相关的表对象，并移动到专门的 recycle bin 目录中。其它对象的删除策略如下：
 
 - 如果是与表无关的对象，根据操作语句决定是否保留，不做回收。
 - 如果是表的附属对象，可能会修改表数据的，做删除处理，例如 Trigger 和 Foreign key。 但 Column statistics 不做清理，随表进入回收站。
 
-​
-
 执行 TRUNCATE TABLE 语句时，将原始表移动到专门的recycle bin目录中，并在原位置使用相同的结构创建新表。
 ​
-
 **2. 清理机制：**  
 
 回收站会启动一个后台线程，来异步清理超过 recycle_bin_retention 时间的表对象。在清理回收站表的时候，如果遇到大表，会再启动一个后台线程异步删除大表。
 ​
-
 **3. 权限机制：**  
 
 RDS MySQL实例启动时，会初始化一个名为 __recycle_bin__ 的数据库，作为回收站使用的专有数据库。__recycle_bin__  是系统级数据库，您无法直接进行修改和删除。对于回收站内的表，虽然您无法直接执行 drop table 语句，但是可以使用 call dbms_recycle.purge_table(); 进行清理。
 ​
-
 另外账号需要在原表和回收站表都需要具有 DROP 权限。
-
 
 **4. 命名机制：**  
 
@@ -320,8 +310,6 @@ Recycle Bin会从不同的数据库回收到统一的 __recycle_bin__ 数据库�
 | **recycle_scheduler** | 是否打开回收站的异步清理任务线程。默认值：OFF。 |
 | **recycle_scheduler_interval** | 回收站异步清理任务线程的轮询间隔，单位：秒。默认为30。 |
 | **recycle_scheduler_purge_table_print** | 是否打印异步清理现场工作的详细日志。 |
-
-
 
 #### Recycle Bin 接口设计
 ```sql
@@ -344,7 +332,6 @@ mysql> call dbms_recycle.show_tables();
 +-----------------+---------------+---------------+--------------+---------------------+---------------------+
 4 rows in set (0.00 sec)
 ```
-
 
 ### 4.3 Returning
 GalaxyEngine 提供 returning 功能，支持 DML 语句返回 Resultset，同时提供了工具包（DBMS_TRANS）便于您快捷使用。
