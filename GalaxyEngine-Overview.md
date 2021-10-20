@@ -451,23 +451,17 @@ mysql> call dbms_outln.show_outline();
 7 rows in set (0.00 sec)​
 ```
 
-
 ### 4.6 Performance Insight
 Performance Insight 是专注于实例负载监控、关联分析、性能调优的利器，帮助您迅速评估数据库负载，找到性能问题的源头，提升数据库的稳定性。
 ​
-
 #### Performance Insight 介绍
 Performance Insight由如下两部分组成：
 ​
-
-
-- Object statisticsObject statistics查询表和索引的统计信息，包括如下两个表：
+- Object statistics查询表和索引的统计信息，包括如下两个表：
    - TABLE_STATISTICS：记录读取和修改的行。
    - INDEX_STATISTICS：记录索引的读取行。
 
-
-
-- Performance pointPerformance point 提供实例的详细性能信息，方便您更快更准确地量化SQL的开销。Performance point包括如下三个维度：
+- Performance point 提供实例的详细性能信息，方便您更快更准确地量化SQL的开销。Performance point包括如下三个维度：
    - CPU：包括执行任务的总时间（Elapsed time）、CPU执行任务的时间（CPU time）等。
    - LOCK：包括服务器MDL锁时间、存储事务锁时间、互斥冲突（仅调试模式）、读写锁冲突等。
    - IO：数据文件读写时间、日志文件写入时间、逻辑读取、物理读取、物理异步读取等。
