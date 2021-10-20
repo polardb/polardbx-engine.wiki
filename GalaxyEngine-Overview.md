@@ -182,9 +182,10 @@ GTID 补偿协议的主要工作原理：
 
 ## 2. Galaxy X-protocol 交互协议
 MySQL 原生 Client/Server Protocol 使用停等的方式进行交互，以及 one-thread-per-connection 的线程处理模型，极大的影响了资源利用率，Galaxy X-protocol 在 MySQL X Protocol 的基础上，重新定义了消息格式，并分离了 CONNECTION<->SESSION<->THREAD  三者，实现请求的 Pipeline，最大化提升吞吐能力。
-​
+  ​
 ### 消息格式
-​```sql
+
+```sql
 Galaxy X-protocol 消息格式：
 =========================================
  4 bytes		Session ID
@@ -194,6 +195,7 @@ Galaxy X-protocol 消息格式：
  x bytes		Payload
 =========================================
 ```
+​  
 ### 消息处理模型
 ​
 消息通过使用 google protobuf 进行传递，消息处理模型如下：  
