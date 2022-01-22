@@ -27,7 +27,7 @@ row cache 稍微多一些，block cache 少一些，为点读服务。
 * X_MEM: X-Engine引擎最大可用BP量
 ### 参数计算公式
 注:内存计算单位均为MB
-
+~
 首先根据系统预留内存量以及InnoDB BP的配置参数计算出X-Engine可用的内存量X_MEM。之后再根据X_MEM计算各模块的参数。
 * 物理机 或者 ECS_规格 >= 64GB  
 A_MEM =Q_MEM
@@ -38,5 +38,4 @@ A_MEM = Q_MEM - min{Q_MEM* 0.65, ((Q_MEM/16384 + 1）* 2048}
 X_MEM = A_MEM  * 0.7 
 
 然后其他规格相关配置参数使用X_MEM和Q_CPU做入参进行计算：
-
-公式备注innodb_buffer_pool_size\lceil X\_MEM * 0.05\rceilxengine_block_cache_size\lceil X\_MEM * 0.4\rceilxengine_row_cache_size\lceil X\_MEM * 0.1 \rceilxengine_write_buffer_sizemin\{ max\{\lceil X\_MEM * 0.01 \rceil, 32\}, \quad 256\}最小32MB最大256MBxengine_db_write_buffer_size\lceil X\_MEM * 0.4 \rceilxengine_db_total_write_buffer_size\lceil X\_MEM * 0.4 \rceil与xengine_db_write_buffer_size相等xengine_max_total_wal_sizemax \{\lceil X\_MEM*0.5\rceil,\quad 12*1024\}xengine_base_background_compactionsmin \{ \lceil \frac{Q\_CPU}{2} \rceil, 8\}xengine_max_background_compactionsmin \{ \lceil \frac{Q\_CPU}{2} \rceil, 12\}xengine_max_background_flushesmin \{ \lceil \frac{Q\_CPU}{2} \rceil, 8\}
+![mysql_xengine_parameters](./images/rds_xengine_parameter.jpg)
