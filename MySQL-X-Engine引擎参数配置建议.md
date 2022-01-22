@@ -39,3 +39,248 @@ X_MEM = A_MEM  * 0.7
 
 然后其他规格相关配置参数使用X_MEM和Q_CPU做入参进行计算：
 ![mysql_xengine_parameters](./images/rds_xengine_parameter.jpg)
+
+## 模板mysql配置文件
+
+```
+[mysqld]
+port = 8880
+socket                   = /u01/beilou/local/8880/run/mysql.sock
+pid-file                 = /u01/beilou/local/8880/run/mysqld.pid
+datadir = /u01/beilou/local/8880/data
+tmpdir = /u01/beilou/local/8880/data
+back_log = 3000
+character_set_server = utf8
+max_connect_errors = 100
+max_connections = 5520
+max_user_connections = 5520
+max_heap_table_size = 67108864
+max_allowed_packet = 1024M
+#max_binlog_size = 500M
+thread_stack = 262144
+interactive_timeout = 7200
+wait_timeout = 86400
+sort_buffer_size = 848KB
+read_buffer_size = 848KB
+read_rnd_buffer_size = 432KB
+join_buffer_size = 432KB
+net_buffer_length = 16384
+thread_cache_size = 100
+ft_min_word_len = 4
+transaction_isolation = READ-COMMITTED
+tmp_table_size = 2097152
+table_open_cache = 2000
+skip_name_resolve
+skip_ssl
+core-file
+lower_case_table_names = 1
+log_bin_trust_function_creators = 1
+log-bin = /u01/beilou/local/8880/data/mysql-bin.log
+log-bin-index = /u01/beilou/local/8880/data/master-log-bin.index
+log-error = /u01/beilou/local/8880/data/master-error.log
+relay-log = /u01/beilou/local/8880/data/slave-relay.log
+relay-log-info-file = /u01/beilou/local/8880/data/slave-relay-log.info
+relay-log-index = /u01/beilou/local/8880/data/slave-relay-log.index
+master-info-file = /u01/beilou/local/8880/data/master.info
+log-slave-updates = 1
+skip_log_bin = 1
+#binlog_cache_size = 2048KB
+#sync_binlog = 1
+slow_query_log_file = /u01/beilou/local/8880/data/slow_query.log
+slow_query_log = ON
+log_output = TABLE
+long_query_time = 1
+#binlog_format = ROW
+auto_increment_increment = 1
+auto_increment_offset = 1
+slave_net_timeout = 60
+key_buffer_size = 16M
+bulk_insert_buffer_size = 4194304
+myisam_sort_buffer_size = 262144
+myisam_max_sort_file_size = 2048K
+myisam_repair_threads = 1
+myisam_recover_options = FORCE
+innodb_data_home_dir = /u01/beilou/local/8880/data
+innodb_log_group_home_dir = /u01/beilou/local/8880/data
+innodb_buffer_pool_size = 24576M
+innodb_data_file_path = ibdata1:200M:autoextend
+innodb_file_per_table
+innodb_flush_log_at_trx_commit = 1
+innodb_log_buffer_size = 8M
+innodb_log_file_size = 1500M
+innodb_log_files_in_group = 2
+innodb_max_dirty_pages_pct = 75
+innodb_flush_method = O_DIRECT
+innodb_lock_wait_timeout = 50
+innodb_doublewrite = 1
+innodb_rollback_on_timeout = OFF
+innodb_autoinc_lock_mode = 2
+innodb_read_io_threads = 4
+innodb_write_io_threads = 4
+innodb_io_capacity = 2000
+innodb_purge_threads = 1
+master_info_repository = TABLE
+relay_log_info_repository = TABLE
+default-authentication-plugin = mysql_native_password
+concurrent_insert = 1
+log-slow-admin-statements
+innodb_stats_on_metadata = OFF
+innodb_thread_concurrency = 0
+innodb_sync_spin_loops = 100
+innodb_spin_wait_delay = 30
+default_storage_engine = InnoDB
+open_files_limit = 65535
+gtid_mode = ON
+enforce-gtid-consistency = 1
+loose_performance_schema = off
+loose_binlog_order_commits = OFF
+innodb_ft_max_token_size = 84
+log_bin_use_v1_row_events = 1
+innodb_flush_sync = ON
+innodb_purge_rseg_truncate_frequency = 128
+innodb_flush_neighbors = 1
+innodb_stats_method = nulls_equal
+max_join_size = 18446744073709551615
+innodb_thread_sleep_delay = 10000
+innodb_compression_failure_threshold_pct = 5
+innodb_sync_array_size = 1
+innodb_adaptive_flushing_lwm = 10
+innodb_change_buffer_max_size = 25
+innodb_data_file_purge_interval = 100
+innodb_ft_enable_stopword = ON
+innodb_monitor_disable =
+innodb_print_all_deadlocks = OFF
+innodb_data_file_purge = ON
+innodb_ft_enable_diag_print = OFF
+innodb_log_checksums = ON
+innodb_buffer_pool_load_at_startup = ON
+innodb_max_purge_lag_delay = 0
+innodb_data_file_purge_max_size = 128
+innodb_page_cleaners = 1
+innodb_max_purge_lag = 0
+innodb_adaptive_max_sleep_delay = 150000
+innodb_old_blocks_pct = 37
+innodb_buffer_pool_dump_pct = 25
+innodb_concurrency_tickets = 5000
+innodb_buffer_pool_dump_at_shutdown = ON
+innodb_stats_persistent = ON
+innodb_use_native_aio = 0
+innodb_status_output_locks = OFF
+innodb_rollback_segments = 128
+net_write_timeout = 60
+innodb_ft_total_cache_size = 640000000
+innodb_random_read_ahead = OFF
+inner_schema_list =
+innodb_open_files = 3000
+innodb_change_buffering = all
+performance_point_lock_rwlock_enabled = ON
+innodb_old_blocks_time = 1000
+innodb_max_dirty_pages_pct_lwm = 0
+innodb_sort_buffer_size = 1048576
+innodb_lru_scan_depth = 1024
+innodb_stats_transient_sample_pages = 8
+innodb_compression_level = 6
+loose_optimizer_switch = index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,subquery_materialization_cost_based=on,use_index_extensions=on
+innodb_disable_sort_file_cache = ON
+innodb_online_alter_log_max_size = 134217728
+innodb_buffer_pool_instances = 1
+innodb_autoextend_increment = 64
+innodb_commit_concurrency = 0
+innodb_ft_num_word_optimize = 2000
+innodb_ft_result_cache_limit = 2000000000
+slave_parallel_type = LOGICAL_CLOCK
+performance_schema = ON
+innodb_ft_min_token_size = 3
+innodb_checksum_algorithm = crc32
+innodb_optimize_fulltext_only = OFF
+innodb_strict_mode = OFF
+innodb_adaptive_flushing = ON
+innodb_log_compressed_pages = OFF
+autocommit = ON
+default_time_zone = SYSTEM
+slave_exec_mode = strict
+sql_mode = ''
+table_open_cache_instances = 32
+table_open_cache=65536
+innodb_ft_sort_pll_degree = 2
+innodb_table_locks = ON
+inner_user_list =
+innodb_ft_cache_size = 8000000
+innodb_stats_auto_recalc = ON
+innodb_status_output = OFF
+innodb_compression_pad_pct_max = 50
+innodb_adaptive_hash_index = ON
+innodb_stats_persistent_sample_pages = 20
+innodb_purge_batch_size = 300
+innodb_io_capacity_max = 4000
+innodb_max_undo_log_size = 1073741824
+innodb_deadlock_detect = ON
+
+xengine=1
+
+xengine_datadir=/u01/beilou/local/8880/data/xengine
+xengine_wal_dir=/u01/beilou/local/8880/data/xengine
+
+#memory & cache
+xengine_db_write_buffer_size=512G
+xengine_db_total_write_buffer_size=512G
+xengine_block_cache_size=256G
+xengine_row_cache_size=0
+xengine_block_size=16384
+xengine_max_total_wal_size=1024G
+
+#write buffer
+xengine_write_buffer_size=256M
+xengine_max_write_buffer_number=10
+xengine_max_write_buffer_number_to_maintain=10
+xengine_min_write_buffer_number_to_merge=10
+#xengine_arena_block_size=32768
+
+
+#data durability property
+xengine_flush_log_at_trx_commit=1
+xengine_enable_2pc=0
+
+#transaction pipline performance
+xengine_batch_group_slot_array_size=16
+xengine_batch_group_max_group_size=8
+xengine_batch_group_max_leader_wait_time_us=50
+
+#compaciton
+xengine_level0_file_num_compaction_trigger=64
+xengine_level0_layer_num_compaction_trigger=8
+xengine_level1_extents_major_compaction_trigger=1000
+xengine_disable_auto_compactions=false
+xengine_level2_usage_percent=70
+xengine_flush_delete_percent=70
+xengine_compaction_delete_percent=50
+xengine_flush_delete_percent_trigger=700000
+xengine_flush_delete_record_trigger=700000
+xengine_scan_add_blocks_limit=100
+xengine_compression_per_level=kNoCompression:kZSTD:kZSTD
+
+xengine_max_background_compactions=12
+xengine_max_background_flushes=12
+xengine_max_background_dumps=2
+
+[mysqldump]
+quick
+max_allowed_packet = 64M
+
+
+[myisamchk]
+key_buffer = 512M
+sort_buffer_size = 512M
+read_buffer = 8M
+write_buffer = 8M
+
+[mysqlhotcopy]
+interactive-timeout
+
+[mysqld_safe]
+user = mysql
+basedir = /u01/beilou/local/8880
+
+[mysql_install_db]
+basedir = /u01/beilou/local/8880
+```
