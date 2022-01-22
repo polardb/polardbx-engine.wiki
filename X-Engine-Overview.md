@@ -90,5 +90,4 @@ PolarDB X-Engine团队除了解决阿里巴巴集团内部和阿里云上出现�
 
 存储基础技术是一个需要长期耕耘积累的方向,X-Engine团队前后6年的努力，才取得上述些许进展和成果。<br>
 在此过程中我们深刻认识到，开发一个功能完备性能优异的存储引擎的难度以及所需要的时间。未来我们会在LSM-tree存储引擎方向上继续探索和研究，欢迎也志同道合的伙伴加入我们。<br>
-以下为X-Engine开源技术交流群的二位码。<br>
- ![X-Engine](https://github.com/ApsaraDB/galaxyengine/blob/main/storage/xengine/core/doc/xengine_weixin_qrcode.jpg)
+详细信息请搜索关注X-Engine公众号: XEngine
