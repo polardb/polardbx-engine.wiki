@@ -2,13 +2,13 @@
 ## 背景
 X-Engine 引擎由于架构及实现的不同，其对内存和 CPU 的配置需求与 InnoDB 引擎是不兼容的。在部署时，需要根据线上实例规格，给出对应的 X-Engine 配置参数模板。
 阿里云目前线上不同的 RDS 实例规格多达 168种（📎RDS_实例规格.xlsx）。其中CPU-内存-磁盘空间三个配置的相互关系如下图所示
-
+![rds_cpu_memory_disk](./images/rds_cpu_memory_disk.png)
 由于部分 RDS 实例的磁盘空间是弹性的，即没有初始购买空间限制。而最小规格的RDS实例磁盘空间从20GB起步，因此在现有规格 RDS 磁盘空间对 X-Engine 的运行稳定性没有限制。我们只考虑CPU和内存大小这两个规格参数，发现目前 RDS 实例，其内存配置和 CPU 配置有这样的三种关系
 * （1）MemorySize (GB) = 2 * CPUCores
 * （2）MemorySize = 4 * CPUCores
 * （3）MemorySize = 8 * CPUCores
 同系列实例中，越大的实例，单位 CPU 对应更大的内存空间。为了让用户能够从升级实例规格中感受到性能的提升，在 workload 不变，内存不变的情况下，应该减缓后台flush/compaction线程的增加速度，倾向于让更多的数据留在内存，减少 由 IO 操作增加造成的 CPU idle。更准确的调度，需要根据用户的实际 workload 来决定。
-
+![rds_cpu_memory_disk](./images/rds_cpu_memory_disk.png)
 ## 假想 workload
 因为不清楚云上用户的具体 workload，以云客户在测试数据库时习惯使用的 sysbench 为假想 workload 进行设置。实际 workload 很有可能和如下的点读密集型 workload 是相似的。
 * Workload 构成：sysbench 的读写混合分别有1份的delete_insert, distinct_ranges, index_updates, non_index_updates, order_ranges，和 10 份的 point_selects。点读占比在 95% 以上。
