@@ -1,14 +1,14 @@
 ## 简介
-PolarDB-X 是由阿里巴巴自主研发的云原生分布式数据库，融合了分布式 SQL 引擎 GalaxySQL 和分布式存储引擎 GalaxyEngine，其中 GalaxyEngine 是新一代面向分布式场景的 MySQL 发行版本，作为官方 MySQL 版本的一个分支，除了吸收和跟进官方版本的持续改进以外，尤其在分布式场景下，实现了 Lizard 分布式事务和全局一致性解决方案、 Galaxy X-Protocol 交互协议 pipeline request、 X-Engine 存储引擎、 Galaxy X-Paxos Cluster 保证数据零丢失并持续可用，以及共享的 RDS MySQL 内核企业级功能等，GalaxyEngine 遵循 GPLv2 License，希望通过开源，回馈社区，共建 MySQL 生态繁荣。
+PolarDB-X 是由阿里巴巴自主研发的云原生分布式数据库，融合了分布式 SQL 引擎 GalaxySQL 和分布式存储引擎 PolarDB-X Engine，其中 PolarDB-X Engine 是新一代面向分布式场景的 MySQL 发行版本，作为官方 MySQL 版本的一个分支，除了吸收和跟进官方版本的持续改进以外，尤其在分布式场景下，实现了 Lizard 分布式事务和全局一致性解决方案、 Galaxy X-Protocol 交互协议 pipeline request、 X-Engine 存储引擎、 Galaxy X-Paxos Cluster 保证数据零丢失并持续可用，以及共享的 RDS MySQL 内核企业级功能等，PolarDB-X Engine 遵循 GPLv2 License，希望通过开源，回馈社区，共建 MySQL 生态繁荣。
 ​
 
-GalaxyEngine 开源的技术细节：
+PolarDB-X Engine 开源的技术细节：
 ​
 
 ## 1. Lizard 分布式事务和全局一致性解决方案
 ### 
 ### 1.1 问题背景
-Lizard 事务系统主要解决 GalaxyEngine 的两个重要问题：
+Lizard 事务系统主要解决 PolarDB-X Engine 的两个重要问题：
 **​**
 
 **扩展性问题**  
@@ -126,8 +126,8 @@ SELECT ... FROM tablename
   AS OF GCN expr;
 ```
 #### TSO 解决方案
-PolarDB-X 采用了 TSO 的架构方案，为此 GalaxyEngine 提供了一个方便快捷的生成全局版本号的机制，即 Sequence Engine，Sequence Engine 采用了兼容商业数据库语法，并使用 InnoDB 存储引擎作为持久化方法，
-GalaxyEngine Sequence 支持两种格式的 SEQUENCE,  即 NUMBER SEQUENCE 和 TIMESTAMP SEQUENCE, 使用分别如下：
+PolarDB-X 采用了 TSO 的架构方案，为此 PolarDB-X Engine 提供了一个方便快捷的生成全局版本号的机制，即 Sequence Engine，Sequence Engine 采用了兼容商业数据库语法，并使用 InnoDB 存储引擎作为持久化方法，
+PolarDB-X Engine Sequence 支持两种格式的 SEQUENCE,  即 NUMBER SEQUENCE 和 TIMESTAMP SEQUENCE, 使用分别如下：
 ​
 
 
@@ -167,7 +167,7 @@ CREATE SEQUENCE [IF NOT EXISTS] schema.sequence_name
 ​
 
 #### XA 事务完整性
-MySQL XA 实现了一套两阶段提交协议，以便在分布式事务系统中使用，但原生的 MySQL XA 存在完整性问题，假如在分布式场景中，Node1, Node2 ... NodeN 作为节点参与方，XA 使用 Two-Phase Commit Protocol  (2PC) 保证分布式事务的原子性，但对于每个节点中的 Binlog Storage 和 InnoDB Storage 两个参与方，MySQL 目前没有机制保证在每个阶段(Prepare 或者 Commit) 不同 Storage 参与方之间的一致性，这也源于Binlog Storage 本身没有 UNDO 的机制保证有关，这样 2PC 的崩溃恢复协议也就无法获得有效的节点事务状态，GalaxyEngine 除了使用两阶段提交协议的 External Coordinator 以外，引入了使用 GTID 补偿协议的 Internal Coordinator 来保证 Storage 之间的一致性。
+MySQL XA 实现了一套两阶段提交协议，以便在分布式事务系统中使用，但原生的 MySQL XA 存在完整性问题，假如在分布式场景中，Node1, Node2 ... NodeN 作为节点参与方，XA 使用 Two-Phase Commit Protocol  (2PC) 保证分布式事务的原子性，但对于每个节点中的 Binlog Storage 和 InnoDB Storage 两个参与方，MySQL 目前没有机制保证在每个阶段(Prepare 或者 Commit) 不同 Storage 参与方之间的一致性，这也源于Binlog Storage 本身没有 UNDO 的机制保证有关，这样 2PC 的崩溃恢复协议也就无法获得有效的节点事务状态，PolarDB-X Engine 除了使用两阶段提交协议的 External Coordinator 以外，引入了使用 GTID 补偿协议的 Internal Coordinator 来保证 Storage 之间的一致性。
 
 ![image.png](images/5.jpg)  
 
@@ -239,11 +239,11 @@ RDS X-Engine在保证3~5倍的空间压缩的前提下，保证了与InnoDB相�
 
 
 ## 4. RDS MySQL 企业级功能
-RDS MySQL 是阿里云在云上提供的 MySQL 云数据库产品，并在内核上定制了企业级功能，同时也作为GalaxyEngine 的基础功能，并进行开源。
+RDS MySQL 是阿里云在云上提供的 MySQL 云数据库产品，并在内核上定制了企业级功能，同时也作为PolarDB-X Engine 的基础功能，并进行开源。
  
 
 ### 4.1 Purge Large Table Asynchronously
-使用 InnoDB 存储引擎时，直接删除大表或者大文件会导致文件系统层面出现严重的稳定性问题，为了避免这个问题，GalaxyEngine 会启动一个后台线程来异步清理数据文件。当删除单个表空间时，会将对应的数据文件先重命名为临时文件，并使用 DDL LOG 保证 crash safe，然后清除线程将异步、缓慢地清理文件。
+使用 InnoDB 存储引擎时，直接删除大表或者大文件会导致文件系统层面出现严重的稳定性问题，为了避免这个问题，PolarDB-X Engine 会启动一个后台线程来异步清理数据文件。当删除单个表空间时，会将对应的数据文件先重命名为临时文件，并使用 DDL LOG 保证 crash safe，然后清除线程将异步、缓慢地清理文件。
 ​
 
 使用如下参数来配置此功能：
@@ -333,7 +333,7 @@ mysql> call dbms_recycle.show_tables();
 ```
 
 ### 4.3 Returning
-GalaxyEngine 提供 returning 功能，支持 DML 语句返回 Resultset，同时提供了工具包（DBMS_TRANS）便于您快捷使用。
+PolarDB-X Engine 提供 returning 功能，支持 DML 语句返回 Resultset，同时提供了工具包（DBMS_TRANS）便于您快捷使用。
 ​
 
 Returning 语法：
@@ -371,7 +371,7 @@ mysql> call dbms_trans.returning("id, col1, col2", "delete from t where id < 3")
 2 rows in set (0.00 sec)
 ```
 ### 4.4 Statement Concurrency Control
-为了应对突发的数据库请求流量、资源消耗过高的语句访问以及SQL访问模型的变化， 保证实例持续稳定运行，GalaxyEngine 提供基于语句规则的并发控制 CCL（Concurrency Control），并提供了工具包（DBMS_CCL）便于您快捷使用。
+为了应对突发的数据库请求流量、资源消耗过高的语句访问以及SQL访问模型的变化， 保证实例持续稳定运行，PolarDB-X Engine 提供基于语句规则的并发控制 CCL（Concurrency Control），并提供了工具包（DBMS_CCL）便于您快捷使用。
 ​
 
 #### 功能设计
@@ -546,4 +546,4 @@ mysql> select * from events_statements_summary_by_digest_supplement limit 10;
 
 ​
 
-GalaxyEngine 后续还有更多更广泛的开源和文档支持计划，敬请关注。
+PolarDB-X Engine 后续还有更多更广泛的开源和文档支持计划，敬请关注。

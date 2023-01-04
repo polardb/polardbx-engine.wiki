@@ -1,6 +1,6 @@
 # X-Engine Introduction
 
-![X-Engine](https://github.com/ApsaraDB/galaxyengine/blob/main/storage/xengine/core/doc/xengine_icon.jpeg)
+[//]: # (![X-Engine]&#40;https://github.com/polardb/polardbx-engine/blob/main/storage/xengine/core/doc/xengine_icon.jpeg&#41;)
 ## 1.X-Engine是什么
 X-Engine是一个基于LSM-tree架构开发的MySQL事务存储引擎，由阿里云数据库产品事业部PolarDB新型存储引擎团队开发维护。<br>
 目前X-Engine在阿里公共云平台上以两种产品形态对外提供售卖：
@@ -30,7 +30,7 @@ X-Engine自2016年之后即开始完全独立演进，截至目前近6年的时�
   - 精细化的冷热数据管理，支持flush/compaction之后的主动cache预热，支持按冷热特征进行compaction调度。
   - 与MySQL体系无缝融合, 支持中文字符集,支持Online/Instant/Paralle DDL，支持xtrabackup物理备份。
 
- ![X-Engine架构](https://github.com/ApsaraDB/galaxyengine/blob/main/storage/xengine/core/doc/xengine_architect.jpg)
+[//]: # ( ![X-Engine架构]&#40;https://github.com/polardb/polardbx-engine/blob/main/storage/xengine/core/doc/xengine_architect.jpg&#41;)
 
  ### 4.1 作为MySQL的存储引擎
 X-Engine在阿里内部主要作为MySQL的存储引擎使用，因此我们在MySQL生态下做了大量工作以满足各类型业务的需求. <br>大部分情况下X-Engine可以作为InnoDB引擎的一个直接替代，并获得3~5倍的存储空间节省,二者的不同可参见[X-Engine与InnoDB的差异](https://help.aliyun.com/document_detail/148404.html)。
@@ -55,7 +55,7 @@ X-Engine对比Rocksdb，更偏向读优化，因此它具有更浅的层次结�
   - 对比Rocksdb，X-Engine的compaction是支持单Task内部并行的，具有更细的粒度，可以提升任务并行度。
   - X-Engine支持闲时compaction任务调度，即在系统负载较低时会全力触发compaction，将LSM-tree调整到最优状态。
   - 为了更进一步优化Compaction的性能，我们甚至尝试过使用FPGA进行加速,[X-Engine FPGA加速](https://www.usenix.org/system/files/fast20-zhang_teng.pdf)
-  - 
+
 ### 4.4 缓存系统
  - X-Engine的缓存系统由三个层次组成,Memtable/RowCache/BlockCache。其中Memtable包含最近写入的数据，RowCache一般配置5%左右的内存，采用哈希索引对点查进行加速，BlockCache则缓存磁盘上的Page级别数据。
  - LSM-tree由于其架构特点，在Memtable刷盘或者Compaction时，会触发版本变更导致的Cache主动失效，此过程会导致性能的抖动。X-Engine支持在Memtable刷盘以及Compaction之后，根据内存数据的访问统计，进行主动的Cache回填，尽最大可能降低Cache抖动。
