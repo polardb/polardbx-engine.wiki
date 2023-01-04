@@ -1,5 +1,5 @@
 ## 简介
-PolarDB-X 是由阿里巴巴自主研发的云原生分布式数据库，融合了分布式 SQL 引擎 GalaxySQL 和分布式存储引擎 PolarDB-X Engine，其中 PolarDB-X Engine 是新一代面向分布式场景的 MySQL 发行版本，作为官方 MySQL 版本的一个分支，除了吸收和跟进官方版本的持续改进以外，尤其在分布式场景下，实现了 Lizard 分布式事务和全局一致性解决方案、 Galaxy X-Protocol 交互协议 pipeline request、 X-Engine 存储引擎、 Galaxy X-Paxos Cluster 保证数据零丢失并持续可用，以及共享的 RDS MySQL 内核企业级功能等，PolarDB-X Engine 遵循 GPLv2 License，希望通过开源，回馈社区，共建 MySQL 生态繁荣。
+PolarDB-X 是由阿里巴巴自主研发的云原生分布式数据库，融合了分布式 SQL 引擎 PolarDB-X SQL 和分布式存储引擎 PolarDB-X Engine，其中 PolarDB-X Engine 是新一代面向分布式场景的 MySQL 发行版本，作为官方 MySQL 版本的一个分支，除了吸收和跟进官方版本的持续改进以外，尤其在分布式场景下，实现了 Lizard 分布式事务和全局一致性解决方案、 PolarDB-X X-Protocol 交互协议 pipeline request、 X-Engine 存储引擎、 X-Paxos Cluster 保证数据零丢失并持续可用，以及共享的 RDS MySQL 内核企业级功能等，PolarDB-X Engine 遵循 GPLv2 License，希望通过开源，回馈社区，共建 MySQL 生态繁荣。
 ​
 
 PolarDB-X Engine 开源的技术细节：
@@ -180,13 +180,13 @@ GTID 补偿协议的主要工作原理：
 
 ​
 
-## 2. Galaxy X-protocol 交互协议
-MySQL 原生 Client/Server Protocol 使用停等的方式进行交互，以及 one-thread-per-connection 的线程处理模型，极大的影响了资源利用率，Galaxy X-protocol 在 MySQL X Protocol 的基础上，重新定义了消息格式，并分离了 CONNECTION<->SESSION<->THREAD  三者，实现请求的 Pipeline，最大化提升吞吐能力。
+## 2. PolarDB-X X-protocol 交互协议
+MySQL 原生 Client/Server Protocol 使用停等的方式进行交互，以及 one-thread-per-connection 的线程处理模型，极大的影响了资源利用率，PolarDB-X X-protocol 在 MySQL X Protocol 的基础上，重新定义了消息格式，并分离了 CONNECTION<->SESSION<->THREAD  三者，实现请求的 Pipeline，最大化提升吞吐能力。
   ​
 ### 消息格式
 
 ```sql
-Galaxy X-protocol 消息格式：
+PolarDB-X X-protocol 消息格式：
 =========================================
  4 bytes		Session ID
  1 bytes		Protocol Version
@@ -404,7 +404,7 @@ dbms_ccl.flush_ccl_rule();
 
 
 ### 4.5 Statement Outline
-生产环境中，SQL语句的执行计划经常会发生改变，导致数据库不稳定。GalaxyStore 利用 Optimizer Hint 和Index Hint 让 MySQL 稳定执行计划，该方法称为 Statement Outline，并提供了工具包（DBMS_OUTLN）便于快捷使用。
+生产环境中，SQL语句的执行计划经常会发生改变，导致数据库不稳定。PolarDB-X Engine 利用 Optimizer Hint 和Index Hint 让 MySQL 稳定执行计划，该方法称为 Statement Outline，并提供了工具包（DBMS_OUTLN）便于快捷使用。
 ​
 
 #### 功能设计
